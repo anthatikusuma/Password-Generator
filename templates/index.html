@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Password Generator</title>
+
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: Arial, sans-serif;
+            background: #0f172a;
+        }
+
+        .container {
+            width: 350px;
+            padding: 30px;
+            border-radius: 20px;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255,255,255,0.1);
+            box-shadow: 0 0 30px rgba(0,255,255,0.2);
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .header h2 {
+            color: #22d3ee;
+            margin: 0;
+        }
+
+        .header p {
+            color: #94a3b8;
+            font-size: 14px;
+        }
+
+        .controls {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        button {
+            padding: 10px 15px;
+            margin: 5px;
+            font-size: 16px;
+            border-radius: 10px;
+            border: none;
+            cursor: pointer;
+            background: #22d3ee;
+            color: black;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            transform: scale(1.1);
+            box-shadow: 0 0 10px #22d3ee;
+        }
+
+        input {
+            width: 70px;
+            text-align: center;
+            font-size: 18px;
+            border-radius: 10px;
+            border: 2px solid #22d3ee;
+            padding: 5px;
+            background: transparent;
+            color: white;
+        }
+
+        .generate-btn {
+            width: 100%;
+            margin-top: 10px;
+            background: linear-gradient(45deg, #22d3ee, #3b82f6);
+            color: white;
+        }
+
+        .result-box {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 10px;
+            background: rgba(255,255,255,0.08);
+            border: 1px dashed #22d3ee;
+            color: #e2e8f0;
+            word-break: break-all;
+            position: relative;
+        }
+
+        .copy-btn {
+            position: absolute;
+            right: 10px;
+            top: 10px;
+            font-size: 12px;
+            padding: 5px 8px;
+            background: #3b82f6;
+            color: white;
+        }
+    </style>
+
+    <script>
+        function increase() {
+            let input = document.getElementById("length");
+            input.value = parseInt(input.value) + 1;
+        }
+
+        function decrease() {
+            let input = document.getElementById("length");
+            if (parseInt(input.value) > 6) {
+                input.value = parseInt(input.value) - 1;
+            }
+        }
+
+        function copyPassword() {
+            let text = document.getElementById("passwordText").innerText;
+            navigator.clipboard.writeText(text);
+            alert("Copied!");
+        }
+    </script>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="header">
+        <h2>🔐 Password Generator</h2>
+        <p>Generate secure and unique passwords</p>
+    </div>
+
+    <form method="POST">
+
+        <div class="controls">
+            <button type="button" onclick="decrease()">−</button>
+
+            <input type="number" id="length" name="length"
+                   value="{{ length }}" min="6" readonly>
+
+            <button type="button" onclick="increase()">+</button>
+        </div>
+
+        <button type="submit" class="generate-btn">
+            Generate Password
+        </button>
+    </form>
+
+    {% if password %}
+    <div class="result-box">
+        <span id="passwordText">{{ password }}</span>
+        <button class="copy-btn" onclick="copyPassword()">Copy</button>
+    </div>
+    {% endif %}
+
+</div>
+
+</body>
+</html>
